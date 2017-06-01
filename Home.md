@@ -1,0 +1,24 @@
+# Current Project Status
+http://jira.pentaho.com/browse/BACKLOG-11467
+
+# Guidelines
+
+* Use the defined [module folder structure](https://github.com/pentaho/maven-parent-poms-ee/wiki/Module-Folder-Structure).
+* One pom should serve a singular purpose but may produce multiple related artifacts.
+** e.g. one pom should be used to generate a jar and any related artifacts. Assembly into zip should be handled in a separate assembly pom.
+* Use the following prefixe for artifacts' Group IDs
+  * **org.pentaho** for CE projects
+* Prefer the use of [plugin-management](https://maven.apache.org/pom.html#Plugin_Management) over [plugins](https://maven.apache.org/pom.html#Plugins) for plugin configuration. When adding a plugin to your build, make sure you really need to add it by checking if it is already defined in the plugin-management of [pentaho parent POMs](https://github.com/pentaho/maven-parent-poms/).
+* Dependencies:
+  * Use [dependency-management](https://maven.apache.org/pom.html#Dependency_Management) as much as possible. When declaring [dependencies](https://maven.apache.org/pom.html#Dependencies), only declare groupId and artifactId and let the other elements be inferred from the dependency-management unless an override is explicitly required.  
+  * In projects with multiple modules, declare the dependencies in the dependency-management element of the root POM (or as high as it make sense in the project hierarchy). 
+  * Always use properties for dependency’s versions. Use defined naming convention.
+  * Control the build transitive dependencies
+  * Javascript
+    * Always use [webjar dependencies](http://www.webjars.org/)
+    * Prefer [webjar npm dependencies](http://www.webjars.org/npm) over classic and bower webjar dependencies
+    * Declare webjar dependencies scope as provided
+* OSGI Feature file
+  * Only manually define the parts of the feature file that can not be determined automatically. Currently we need to manually define bundles that require a custom deployer (e.g. platform-plugin-deployer, pentaho-webjars) and depending features.
+* If you change the artifact, make sure all its usages are checked
+
