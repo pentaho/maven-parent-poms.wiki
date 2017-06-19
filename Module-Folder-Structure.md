@@ -12,8 +12,8 @@
 * I18N should be located in:
   * xxx/src/main/resources/i18n
 * Resources
-  * src/main/resources-filtered
-  * src/main/resources: These resources are not filtered
+  * src/main/resources-filtered : Resources to be filtered
+  * src/main/resources : These resources are not filtered
 * OSGI related folders
   * src/main/resources/META-INF/js
   * src/main/resources/OSGI-INF/blueprint
