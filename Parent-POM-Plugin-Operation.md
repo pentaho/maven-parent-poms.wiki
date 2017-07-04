@@ -1,3 +1,5 @@
+**Note: This pages needs review and may not be up to date**
+
 Execution ID|Plugin artifactId|Default Phase|Goal|Prerequisites|Source POM|Source Profile|Profile Activation|Description
 ------------|-----------------|-------------|----|-------------|----------|--------------|------------------|-----------
 set-highest-basedir|directory-maven-plugin|initialize|highest-basedir||pentaho-ce-parent-pom pentaho-ee-parent-pom|||finds the top-level project.basedir for the project and sets the pentaho.basedir property to it; especially useful for multimodule projects
