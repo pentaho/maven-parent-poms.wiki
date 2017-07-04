@@ -56,11 +56,11 @@ Example:
 </dependency>
 ```
 **WARNING!**  dependency.${name}.revision is still used as it was the chosen naming construct used in Ivy.  As we move to Maven, all new property keys should take the form ${artifactId}.version unless they produce "sister" artifacts, in which case they will take the form ${shared-designator}.version.  Following the 7.0 release, buildteam will be executing a script to perform a massive property name change across the master branch to turn all dependency.${name}.revision  into  ${name}.version
-```
-**NOTE! Buildteam has the ability, via the 'version-merger' process, to override any version (third party or Pentaho) during build using either the property key or the groupId + artifactId combination. For an example, see http://devci.pentaho.com/job/master-snapshot/view/control/job/build-resources/ws/6.1-SNAPSHOT/version.properties/*view*/**
+
+**NOTE! Buildteam has the ability, via the 'version-merger' process, to override any version (third party or Pentaho) during build using either the property key or the groupId + artifactId combination. For an example, see [here](http://devci.pentaho.com/job/master-snapshot/view/control/job/build-resources/ws/6.1-SNAPSHOT/version.properties/*view*/).**
 
 **There is also the ability to perform mass replacement of specific artifact versions for commit. This will set a hard version and replace any properties that may have been used previously. Ask buildteam@pentaho.com for details.**
-```
+
 # Managing Transitive Dependencies
 By default, Maven will include all of the dependencies of any dependency you declare.  It will continue on grabbing all the dependencies of dependencies until you have a nice big stack of jars.
 
