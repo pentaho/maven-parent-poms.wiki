@@ -9,7 +9,7 @@ When creating new projects or converting an existing project to maven please mak
 * Use the defined [module folder structure](https://github.com/pentaho/maven-parent-poms-ee/wiki/Module-Folder-Structure).
 * One pom should serve a singular purpose but may produce multiple related artifacts.
   * e.g. one pom should be used to generate a jar and any related artifacts. Assembly into zip or other formats should be handled in a separate assembly pom.
-* Use the following **prefix** for artifacts' Group IDs:
+* Use the following **prefixes** for artifact's Group IDs:
   * **org.pentaho** for CE projects
   * **com.pentaho** for EE projects
 * Whenever possible, complement the above prefixes providing some context to where the project will be used in the form of **\<prefix>.\<sub-group>.\<sub-group>**. For example, a pdi plugin should have as groupId of **org.pentaho.di.plugins**.
