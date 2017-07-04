@@ -11,7 +11,9 @@ When creating new projects or converting an existing project to maven please mak
   * e.g. one pom should be used to generate a jar and any related artifacts. Assembly into zip or other formats should be handled in a separate assembly pom.
 * Use the following **prefix** for artifacts' Group IDs:
   * **org.pentaho** for CE projects
+  * **com.pentaho** for EE projects
 * Whenever possible, complement the above prefixes providing some context to where the project will be used in the form of **\<prefix>.\<sub-group>.\<sub-group>**. For example, a pdi plugin should have as groupId of **org.pentaho.di.plugins**.
+* Avoid prefixing artifactId's with **pentaho**. This adds no extra information and therefore has no value.
 * Prefer the use of [plugin-management](https://maven.apache.org/pom.html#Plugin_Management) over [plugins](https://maven.apache.org/pom.html#Plugins) for plugin configuration. When adding a plugin to your build, make sure you really need to add it by checking if it is already defined in the plugin-management of [pentaho parent POMs](https://github.com/pentaho/maven-parent-poms/).
 * Dependencies:
   * Use [dependency-management](https://maven.apache.org/pom.html#Dependency_Management) as much as possible. When declaring [dependencies](https://maven.apache.org/pom.html#Dependencies), only declare groupId and artifactId and let the other elements be inferred from the dependency-management unless an override is explicitly required.  
