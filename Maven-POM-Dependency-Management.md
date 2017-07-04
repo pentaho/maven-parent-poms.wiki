@@ -1,4 +1,5 @@
 # Version Specification
+
 ## Third Party Dependencies
 Third party dependencies may specify their versions directly.  Example:
 ```
@@ -39,7 +40,7 @@ Third party dependencies with associated dependencies of the same version should
    <scope>test</scope>
  </dependency>
 ```
-### Pentaho Dependencies
+## Pentaho Dependencies
 Pentaho produced artifacts that are declared as dependencies must use the property keys found in the global version.properties for their versions in any given branch.  For an example, see: https://github.com/pentaho/build-resources/blob/7.1-qat/version.properties
 
 Example:
