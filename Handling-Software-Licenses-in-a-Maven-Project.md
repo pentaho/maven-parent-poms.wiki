@@ -21,7 +21,6 @@ https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ee-parent-pom/p
         <name>Apache License, Version 2.0</name>
         <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
         <distribution>repo</distribution>
-        <comments>A business-friendly OSS license</comments>
       </license>
     </licenses>
 
@@ -31,9 +30,17 @@ https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ee-parent-pom/p
         <name>GNU Lesser General Public License, Version 2.1</name>
         <url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt</url>
         <distribution>repo</distribution>
-        <comments></comments>
       </license>
     </licenses>
+
+## LGPL 3.0
+  <licenses>
+    <license>
+      <name>GNU Lesser General Public License, Version 3.0</name>
+      <url>https://www.gnu.org/licenses/lgpl-3.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
 
 ## MIT
     <licenses>
