@@ -1,6 +1,6 @@
-Here we are adding the description of the existing profiles
+**Note: This pages needs review and may not be up to date**
 
-TO BE REVIEWED
+Here we are adding the description of the existing profiles
 
 * We have included several profiles for the client side in the parent POMs. For OSGI bundles that have javascript we created the following profiles:
   * In pentaho-parent-pom
