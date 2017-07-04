@@ -1,6 +1,4 @@
-This page describes the most frequent scenarios we face while converting projects based on [subfloor](https://github.com/pentaho/subfloor) to maven, using the [maven parent poms](https://github.com/pentaho/maven-parent-poms) as reference.
-
-The following points will help the translation of some of the most custom ant targets to profiles in the [maven parent poms](https://github.com/pentaho/maven-parent-poms) that already add to maven the build flow those executions.
+This page describes the most frequent scenarios we face while converting projects based on [subfloor](https://github.com/pentaho/subfloor) to maven, using the [maven parent poms](https://github.com/pentaho/maven-parent-poms) as reference. It may also provide information if your creating a new project and face one of the situations listed here.
 
 # Scenarios
 ## Assembly
