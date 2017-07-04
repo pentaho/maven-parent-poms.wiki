@@ -32,6 +32,7 @@ By default, Maven will attempt to use “Maven Central” to resolve all artifac
 Pentaho does not release artifacts to Maven Central. Therefore, anyone wanting to build a Pentaho Maven project will need to add a reference to our repository to their Maven config. The Maven config file is called settings.xml. We have two recommended base configurations, depending on whether you are an active contributor or whether you just want to resolve Pentaho artifacts for your our custom plugins and such.
 
 ### Recommended Maven Configuration
+You should copy one of these files to your ~/.m2 directory and save it as settings.xml
 * Active Contributing Developer: [settings.xml](https://github.com/pentaho/maven-parent-poms/blob/master/maven-support-files/settings.xml)
 * Custom Community Developer: [settings.xml](https://github.com/pentaho/maven-parent-poms/blob/master/maven-support-files/community-settings.xml)
 
