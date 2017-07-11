@@ -1,6 +1,6 @@
 ## Project Directory Layout
 * The primary folder division of a project is done at the root folder by assemblies, api and impl
-  * **assemblies**: if the project does any composition of artifacts, then this should be done in projects inside the assembly folder / project.
+  * **assemblies**: if the project does any composition of artifacts, then this should be done in projects inside the assemblies folder / project.
   * **api**: We should always have an api project separated from the implementation.
     * _Considerations_: If there isn’t a clear separation of api from implementation, one will not be created during the mavenization process with everything going in the **impl** folder.
   * **impl**: Where the actual code implementation projects are stored
