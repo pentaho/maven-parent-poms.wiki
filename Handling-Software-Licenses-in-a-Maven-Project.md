@@ -80,7 +80,7 @@ To facilitate the management of licenses on Pentaho projects a maven plugin has 
 
     `mvn org.pentaho.maven.plugins:license-helper-maven-plugin:generate`
 
-To check the list of supported licenses please see the plugin documentation [here](https://github.com/pentaho/pentaho-maven-plugins-ee/tree/master/license-helper-maven-plugin)
+To check the list of supported licenses please see the plugin documentation [here](https://github.com/pentaho/pentaho-maven-plugins-ee/tree/master/license-helper-maven-plugin#supported-licenses)
 
 # License Headers
 All source code files need to have license information presented in the header. License headers **have to match** the license presented in the LICENSE.txt file.
