@@ -34,5 +34,4 @@ Pentaho does not release artifacts to Maven Central. Therefore, anyone wanting t
 ### Recommended Maven Configuration
 You should copy one of these files to your ~/.m2 directory and save it as settings.xml
 * Active Contributing Developer: [settings.xml](https://github.com/pentaho/maven-parent-poms/blob/master/maven-support-files/settings.xml)
-* Custom Community Developer: [settings.xml](https://github.com/pentaho/maven-parent-poms/blob/master/maven-support-files/community-settings.xml)
 
