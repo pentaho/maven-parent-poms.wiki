@@ -1,9 +1,6 @@
 # Pentaho Maven Projects
 Here you can find information on the current status of Pentaho's "mavenization" effort. Please make sure to follow the rules and suggestions listed on this wiki so that we can keep our codebase as consistent as possible.
 
-## Current Project Status
-http://jira.pentaho.com/browse/BACKLOG-11467
-
 ## Guidelines
 When creating new projects or converting an existing project to maven please make sure to follow these guidelines.
 * Use the defined [module folder structure](https://github.com/pentaho/maven-parent-poms-ee/wiki/Module-Folder-Structure).
