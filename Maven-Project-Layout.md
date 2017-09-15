@@ -10,15 +10,15 @@
 ```
 project
 ├── apis
-│   ├── module-1-api
-│   └── module-2-api
+│   ├── module-1
+│   └── module-2
 ├── assemblies
 │   ├── feature
 │   ├── plugin
 │   └── standalone
 └── impls
-    ├── module-1-impl
-    └── module-2-impl
+    ├── module-1
+    └── module-2
 ```
 
 **Simple project example:**
