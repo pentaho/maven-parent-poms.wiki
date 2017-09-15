@@ -4,7 +4,7 @@
   * **api(s)**: We should always have an api project separated from the implementation.
     * _Considerations_: Use the plural **apis** if there are multiple api modules. If there isn’t a clear separation of api from implementation, one will not be created during the mavenization process with everything going in the **impl** folder.
   * **impl(s)**: Where the actual code implementation projects are stored
-    * _Considerations_: Use the plural **impls** if there are multiple implemetation modules.
+    * _Considerations_: Use the plural **impls** if there are multiple implementation modules.
 
 **Multi module project example:**
 ```
