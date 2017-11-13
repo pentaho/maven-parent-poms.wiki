@@ -1,15 +1,15 @@
-If you are new to Maven, there is an 85min presentation on Box called Maven for Pentaho.  It is a couple years old, and some of the stated naming conventions and parent pom structures have changed, but it still has instructional value in understanding Maven.
-
-# General Instructions
+If you are new to Maven, there is an 85min presentation on Box called [Maven for Pentaho](https://pentaho.app.box.com/file/23477818489). It's a couple years old, and some of the stated naming conventions and parent pom structures have changed, but it still has instructional value in understanding Maven.
 
 ## Maven Basics
 The end-goal is for a complete ivy-to-maven conversion is to be able to run 
 
-    $ mvn clean install
+```
+$ mvn clean install
+```
 
 and produce ALL SNAPSHOT artifacts required that go into our releases.
 
-Please refer to the [default maven folder structure](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html) when migrating a project's files. Maven works best when you follow its well defined conventions rather than trying to configure it to your desires.
+Please refer to our standards on [maven folder structure](https://github.com/pentaho/pentaho-coding-standards/wiki/1.1.-Project-Structure) when migrating a project's files. Maven works best when you follow its well defined conventions rather than trying to configure it to your desires.
 
 Always create a separate branch based on upstream/master for your mavenization work.
 
@@ -58,8 +58,6 @@ Please note, declaring a package type of "bundle" should only be considered in t
 Dependency version properties can be referenced here: https://github.com/pentaho/build-resources/blob/7.1-qat/version.properties
 
 ## Dependency Migration
-
-### DEPENDENCY SPECIFICATION
 Dependencies in Maven are declared in a <dependencies> element and take the form:
 ```
     <dependency>
@@ -78,7 +76,7 @@ _For more detailed information on dependency management, refer to the page on [M
 
 NOTE:  Buildteam will be modifying the specific versions of Pentaho projects and dependencies at release build time.  No 3rd party version will be set at build release time.
 
-### DEPENDENCY SCOPE
+### Dependency Scope
 Make sure you familiarize yourself with http://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html
 
 Scope|Description
@@ -89,7 +87,7 @@ provided | the dependency is of compile or runtime scope, but is provided by the
 test | the dependency classes are only required for unit or integration testing
 system | WARNING!!! please consult buildteam@pentaho.com if you ever feel compelled to use this; there are probably better ways to achieve your goal
 
-### DEPENDENCY LAYOUT
+### Dependency Layout
 It is expected that dependencies will be kept grouped together by scope (compile, runtime, provided, and test) and then ordered alphabetically by groupId and artifactId.
 
 ```
@@ -109,7 +107,7 @@ It is expected that dependencies will be kept grouped together by scope (compile
 </dependencies>
 ```
 
-### DEPENDENCY TRANSLATION FROM IVY.XML
+### Dependency Translation from ivy.xml
 All Ivy configurations will need to be mapped to one of the (4) Maven scopes:  compile, runtime, provided, and test.  Pay close attention to dependencies that have declared transitive="false".  These dependencies will need to make use of wildcard exclusions in Maven.  Here is an example:
 
 **Ivy Dependency**
@@ -133,7 +131,7 @@ All Ivy configurations will need to be mapped to one of the (4) Maven scopes:  c
     </dependency> 
 ```
 
-### DEPENDENCY RESOLUTION VERIFICATION
+### Dependency Resolution Verification
 As an initial pass at creating the dependencies in a pom file, its advisable to start with the same classpath(s) as Ivy.  Maven tools from within an IDE (Eclipse, IntelliJ, Netbeans, etc) can be used to compare the Ivy resolved artifacts ("ant resolve") with the Maven resolved artifacts.
 
 ** IMG **
@@ -142,7 +140,7 @@ Some IDE(s) will show you the entire Maven dependency tree visually.  However, y
 
 ** IMG **
 
-## GENERATE THE INITIAL POM
+## Generate the Initial Pom
 Ivy now has the ability to generate a pom.xml file that is sensitive to transitive resolution directives.  Its a great way to generate an initial dependencies section in your pom that ought to perform similarly to the Ivy resolve.  After doing so, you are highly encouraged to read [Maven POM Dependency Management](https://github.com/pentaho/maven-parent-poms-ee/wiki/Maven-POM-Dependency-Management) and try to clean up unused dependencies as much as possible.
 
 To generate a pom.xml from an Ivy project configured with subfloor:
@@ -151,7 +149,7 @@ To generate a pom.xml from an Ivy project configured with subfloor:
 $ ant create-pom
 ```
 
-# Project Type Instructions
+## Project Type Instructions
 The parent poms will do a great deal of the leg-work to accomplish the basics of your build.  When choosing a parent pom version, please consult the latest release tag at https://github.com/pentaho/maven-parent-poms and/or  https://github.com/pentaho/maven-parent-poms-ee
 
 The structure of the parent poms is this:
@@ -165,10 +163,10 @@ The structure of the parent poms is this:
   pentaho-ce-bundle-parent-pom
 ```
 
-## [pentaho-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pom.xml)
+### [pentaho-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pom.xml)
 This pom is not meant to be used directly.  It contains much of what may be needed in both the Community Edition (ce) and Enterprise Edition (ee) stacks of parent poms.
 
-## [pentaho-ce-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pom.xml)
+### [pentaho-ce-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pom.xml)
 ```
 <parent>
   <groupId>org.pentaho</groupId>
@@ -178,7 +176,7 @@ This pom is not meant to be used directly.  It contains much of what may be need
 ```
 Used primarily for ce assemblies
 
-## [pentaho-ce-jar-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pentaho-ce-jar-parent-pom/pom.xml)
+### [pentaho-ce-jar-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pentaho-ce-jar-parent-pom/pom.xml)
 ```
 <parent>
   <groupId>org.pentaho</groupId>
@@ -188,7 +186,7 @@ Used primarily for ce assemblies
 ```
 Used primarily for ce jar artifacts and bundles without Javascript
 
-## [pentaho-ce-bundle-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pentaho-ce-jar-parent-pom/pentaho-ce-bundle-parent-pom/pom.xml)
+### [pentaho-ce-bundle-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pentaho-ce-jar-parent-pom/pentaho-ce-bundle-parent-pom/pom.xml)
 ```
 <parent>
   <groupId>org.pentaho</groupId>
@@ -198,19 +196,7 @@ Used primarily for ce jar artifacts and bundles without Javascript
 ```
 Used primarily for ce bundles that contain Javascript
 
-# Pentaho Licensing
-Most of the details around handling Pentaho licenses is handled by the EE parent poms. This approach centralizes all of the necessary properties needed for a successful build. It should not be necessary to add anything to a project's pom unless there is a special edge cases which needs to be addressed.
-
-e.g. version.for.license will be replaced during a build with the project.version property value
-
-https://github.com/pentaho/maven-parent-poms-ee/blob/master/pentaho-ee-jar-parent-pom/pom.xml#L58
-
-```
-<version.for.license>${project.version}</version.for.license>
-```
-
-# Report Aggregation
-
+## Report Aggregation
 Report generation typically happens on a per module basis.  In a multi-module build, the parent pom declaring the child modules gets build first, including any reporting bound to it.  Reporting plugins have to be specifically crafted to understand and process an aggregation of child reports back up into the parent after the child modules have been executed.  This is basically post processing after submodule execution.  In situations where you would like an aggregate view, it is unwise to invoke the publishing of reporting results to Sonar in-band.  Sonar has limited capabilities for handling and understanding aggregate publishing.  Invoking Sonar as part of the regular build will cause Sonar to attempt a publish during every module execution.  The end result, if you've configured Sonar at the parent level to publish to a particular name and branch, will be that Sonar ends up being continually overridden by submodules until the last child module is built.  In short, your Sonar results will only reflect that last module executed.
 
 This is why we invoke Sonar out-of-band, and after the reporting modules have generated aggregate views as part of the "site" phase.
@@ -282,7 +268,7 @@ You must specifically add report aggregation to your top level project parent po
 </profile>
 ```
 
-# WADL generation
+## WADL generation
 Some projects, but not all, generate an WADL xml file that is included in the jar (META-INF/wadl folder). One example of this is data-access. This can't be triggered in a common fashion due to maven limitations on how profiles are triggered. So, if you need to generate a wadl and place it in the resulting jar use this template profile (tweak as required) to accomplish it...
 ```
 <profile>
@@ -383,55 +369,11 @@ Examples of the properties that this uses:
   <jersey.version>1.19.1</jersey.version>
 </properties>
 ```
-# Suite Dependency Order Spanning Projects (Pentaho "pillar" projects)
+## Suite Dependency Order Spanning Projects (Pentaho "pillar" projects)
 
 Dependency order considerations require Pentaho pillar projects: Reporting, Kettle, Mondrian, and of course the Pentaho platform code must be able to split out sub-modules, or a tree of sub-modules to build independently at various points in a suite build.
 
-**Any future mavenization of such projects should only be undertaken with the advise and consent of build team members. **
+**Any future mavenization of such projects should only be undertaken with the advise and consent of build team members.**
 
-# Project Assemblies
-
-Open source CE project assemblies should be defined in an "assemblies" named sub-module folder.
-
-**Project Assembly Structural Requirements**
-A project might produce a single or multiple assemblies, but we will always want to provide a structure that facilitates multiple assemblies, so always add an assembly module tree containing a pom(s) and an assembly descriptor(s) in an "assemblies" module at the root level of the project or module tree.
-
-See the big-data-plugin project for an example of a multiple-assembly build project (https://github.com/pentaho/big-data-plugin/tree/master/assemblies).
-
-**Example**
-It is a general best practice for only one artifact be generated per pom. A common scenario is for a project to generate a jar artifact, but then also create a zip which includes files from /resources, etc. In this case, it is best to use the recommended assemblies directory structure. It is preferred to have a parent project pom which includes sub <modules/> to build the jar artifact, then perform the assembly. The assembly is implemented by a profile in the parent pom, triggered by the presence of an assembly.xml file located at:
-
-```
-<project_root>/src/assembly/assembly.xml
-```
-https://github.com/pentaho/maven-parent-poms/blob/master/pom.xml#L688
-
- 
-
-The assembly.xml is a document used by the maven-assembly-plugin. For more information, please see http://maven.apache.org/plugins/maven-assembly-plugin/.
-
- 
-
-Here is an example project structure with an assembly:
-
-```
-Project Root
-|---pom.xml (references core and assemblies as modules)
-|---core
-|------|---pom.xml (builds jar artifact)
-|---assemblies
-|------|---pom.xml (references x number of assemblies as modules)
-|------|---assembly1
-|------|------|---pom.xml (describes assembly1)
-|------|------|---src
-|------|------|------|---assembly
-|------|------|------|------|---assembly.xml (builds zip artifact)
-```
-
-# Staging Temporary Files
-Sometimes there is a need to temporarily move/create files during the assembly or testing phases. These files should be located beneath the target directory, ${project.build.directory}. This will allow these files to be cleaned up during the build and avoid leaving unneccessary artifacts on the build file system
-
-# Multimodule Maven Projects
-
-
+## Maven Plugin Execution Phases
 Parent Pom Plugin Operation may provide some assistance in understanding the default ordering of phase bound plugin goals in your project.  If you are having build problems, you should pay close attention to your output and ensure you understand what is happening at each phase of execution.  With so many profiles and inherited parent poms, it can be difficult to predict the exact execution order of goals in a single phase.  Having an understanding of each step will aide significantly in your ability to comprehend and fix execution ordering issues.  mvn help:active-profiles and mvn help:effective-pom are also quite helpful.
