@@ -149,53 +149,6 @@ To generate a pom.xml from an Ivy project configured with subfloor:
 $ ant create-pom
 ```
 
-## Project Type Instructions
-The parent poms will do a great deal of the leg-work to accomplish the basics of your build.  When choosing a parent pom version, please consult the latest release tag at https://github.com/pentaho/maven-parent-poms and/or  https://github.com/pentaho/maven-parent-poms-ee
-
-The structure of the parent poms is this:
-```
-       pentaho-parent-pom
-               |
-     pentaho-ce-parent-pom
-               |
-   pentaho-ce-jar-parent-pom
-               |
-  pentaho-ce-bundle-parent-pom
-```
-
-### [pentaho-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pom.xml)
-This pom is not meant to be used directly.  It contains much of what may be needed in both the Community Edition (ce) and Enterprise Edition (ee) stacks of parent poms.
-
-### [pentaho-ce-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pom.xml)
-```
-<parent>
-  <groupId>org.pentaho</groupId>
-  <artifactId>pentaho-ce-parent-pom</artifactId>
-  <version>2.0.4</version>
-</parent>
-```
-Used primarily for ce assemblies
-
-### [pentaho-ce-jar-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pentaho-ce-jar-parent-pom/pom.xml)
-```
-<parent>
-  <groupId>org.pentaho</groupId>
-  <artifactId>pentaho-ce-jar-parent-pom</artifactId>
-  <version>2.0.4</version>
-</parent>
-```
-Used primarily for ce jar artifacts and bundles without Javascript
-
-### [pentaho-ce-bundle-parent-pom](https://github.com/pentaho/maven-parent-poms/blob/master/pentaho-ce-parent-pom/pentaho-ce-jar-parent-pom/pentaho-ce-bundle-parent-pom/pom.xml)
-```
-<parent>
-  <groupId>org.pentaho</groupId>
-  <artifactId>pentaho-ce-bundle-parent-pom</artifactId>
-  <version>2.0.4</version>
-</parent>
-```
-Used primarily for ce bundles that contain Javascript
-
 ## Report Aggregation
 Report generation typically happens on a per module basis.  In a multi-module build, the parent pom declaring the child modules gets build first, including any reporting bound to it.  Reporting plugins have to be specifically crafted to understand and process an aggregation of child reports back up into the parent after the child modules have been executed.  This is basically post processing after submodule execution.  In situations where you would like an aggregate view, it is unwise to invoke the publishing of reporting results to Sonar in-band.  Sonar has limited capabilities for handling and understanding aggregate publishing.  Invoking Sonar as part of the regular build will cause Sonar to attempt a publish during every module execution.  The end result, if you've configured Sonar at the parent level to publish to a particular name and branch, will be that Sonar ends up being continually overridden by submodules until the last child module is built.  In short, your Sonar results will only reflect that last module executed.
 
