@@ -22,7 +22,7 @@ This pom is not meant to be used directly.  It contains much of what may be need
 <parent>
   <groupId>org.pentaho</groupId>
   <artifactId>pentaho-ce-parent-pom</artifactId>
-  <version>2.0.4</version>
+  <version>8.0-SNAPSHOT</version>
 </parent>
 ```
 Used primarily for ce assemblies
@@ -32,7 +32,7 @@ Used primarily for ce assemblies
 <parent>
   <groupId>org.pentaho</groupId>
   <artifactId>pentaho-ce-jar-parent-pom</artifactId>
-  <version>2.0.4</version>
+  <version>8.0-SNAPSHOT</version>
 </parent>
 ```
 Used primarily for ce jar artifacts and bundles without Javascript
@@ -42,7 +42,7 @@ Used primarily for ce jar artifacts and bundles without Javascript
 <parent>
   <groupId>org.pentaho</groupId>
   <artifactId>pentaho-ce-bundle-parent-pom</artifactId>
-  <version>2.0.4</version>
+  <version>8.0-SNAPSHOT</version>
 </parent>
 ```
 Used primarily for ce bundles that contain Javascript
