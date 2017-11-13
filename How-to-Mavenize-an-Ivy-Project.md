@@ -149,7 +149,7 @@ To generate a pom.xml from an Ivy project configured with subfloor:
 $ ant create-pom
 ```
 
-## Generated Artifacts and Assemblies
+## Generate Artifacts and Assemblies
 Create your assemblies respecting the [project structure guidelines](https://github.com/pentaho/pentaho-coding-standards/wiki/1.1.-Project-Structure) and [artifact conventions](https://github.com/pentaho/pentaho-coding-standards/wiki/1.4.-Generated-Artifacts) and always make sure that the new generated artifacts provide the same contents than the old ones. Any changes should be intentional and documented within the Jira case for future reference.
 
 ## Report Aggregation
